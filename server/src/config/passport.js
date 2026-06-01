@@ -14,7 +14,7 @@ function configurePassport() {
         try {
           const email = profile.emails[0].value;
           // console.log("GOOGLE PROFILE:", profile);
-          console.log(email);
+          // console.log(email);
 
           let result = await pool.query(
             "SELECT * FROM users WHERE email =$1 AND role= 'admin'",

@@ -70,6 +70,8 @@ Create `client/.env.local`:
 NEXT_PUBLIC_BACKEND_URL="http://localhost:8000"
 ```
 
+Use `client/.env.example` as the full checklist for Firebase web configuration.
+
 ### Server
 
 Create `server/.env`:
@@ -80,7 +82,8 @@ DATABASE_URL=postgres://postgres:postgres123@localhost:5432/society_subscription
 JWT_SECRET=supersecret
 ```
 
-Adjust these values for your local environment.
+Use `server/.env.example` as the full checklist for Neon, Google OAuth, and
+Firebase Admin configuration. Adjust the values for your local environment.
 
 ## Run Locally
 

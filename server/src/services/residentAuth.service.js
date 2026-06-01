@@ -85,7 +85,9 @@ export const loginResident = async ({ email, password }) => {
     throw err("Account is disabled", 403);
   }
 
-  // console.log(user);
+  if (user.status !== "approved") {
+    throw err("Account is not approved yet", 403);
+  }
 
   const match = await passwordMatches(pw, user.password_hash);
 

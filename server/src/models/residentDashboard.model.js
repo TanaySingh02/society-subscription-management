@@ -115,14 +115,14 @@ export const listPendingMonthlyRecordsForFlatModel = async (flatId) => {
 };
 
 /** Recent society notifications (same list for all residents). */
-export const getRecentNotificationsModel = async (limit = 5) => {
+export const getRecentNotificationsModel = async (userId, limit = 5) => {
   const result = await pool.query(
     `SELECT id, title, message, sent_at
      FROM notifications
      WHERE users_id = $1
      ORDER BY sent_at DESC NULLS LAST, id DESC
-     LIMIT $1`,
-    [limit],
+     LIMIT $2`,
+    [userId, limit],
   );
   return result.rows;
 };
