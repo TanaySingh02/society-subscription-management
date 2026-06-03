@@ -158,13 +158,15 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-2 text-indigo-600 mb-1">
             <LayoutDashboard className="h-6 w-6" />
             <span className="text-sm font-semibold uppercase tracking-wide">
-              Overview
+              Society Overview
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Dashboard at a Glance
+          </h1>
           <p className="text-sm text-gray-600 mt-1 max-w-xl">
-            Analytics from your database: occupancy, dues, collection, and
-            payment trends.
+            Track occupancy, resident activity, pending dues, and collection
+            trends in one place.
           </p>
         </div>
         <button
@@ -206,28 +208,28 @@ export default function AdminDashboard() {
                 iconBg="bg-indigo-100 text-indigo-700"
                 label="Total flats"
                 value={formatCount(data.flats)}
-                hint="All flats in database"
+                hint="Registered society units"
               />
               <StatCard
                 icon={<Users className="h-6 w-6" />}
                 iconBg="bg-emerald-100 text-emerald-700"
-                label="Residents"
+                label="Active residents"
                 value={formatCount(data.residents)}
-                hint="Users with role resident"
+                hint="Approved resident accounts"
               />
               <StatCard
                 icon={<Clock className="h-6 w-6" />}
                 iconBg="bg-amber-100 text-amber-800"
-                label="Pending monthly dues"
+                label="Pending dues"
                 value={formatCount(data.pendingPayments)}
-                hint="monthly_records status pending"
+                hint="Monthly records awaiting payment"
               />
               <StatCard
                 icon={<IndianRupee className="h-6 w-6" />}
                 iconBg="bg-green-100 text-green-800"
                 label="Total collection"
                 value={formatRupee(data.totalCollection)}
-                hint="Sum of payment amounts"
+                hint="Approved payments received"
               />
             </div>
           )}
@@ -236,10 +238,10 @@ export default function AdminDashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
               <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                 <h2 className="text-left text-sm font-semibold text-gray-900 mb-1">
-                  Payment status
+                  Payment Breakdown
                 </h2>
                 <p className="text-left text-xs text-gray-500 mb-4">
-                  Monthly records: paid vs pending
+                  Paid and pending monthly records
                 </p>
                 <div className="h-[280px] w-full flex items-center justify-center">
                   {hasPieData ? (
@@ -294,10 +296,10 @@ export default function AdminDashboard() {
 
               <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                 <h2 className="text-left text-sm font-semibold text-gray-900 mb-1">
-                  Monthly revenue
+                  Collection Trend
                 </h2>
                 <p className="text-left text-xs text-gray-500 mb-4">
-                  Sum of payment amounts by month (last 12 months)
+                  Monthly payment collection over the last 12 months
                 </p>
                 <div className="h-[280px] w-full">
                   {barData.length > 0 ? (
@@ -349,7 +351,7 @@ export default function AdminDashboard() {
       <section className="mt-6">
         <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-base font-semibold text-gray-800 mb-4">
-            Quick Links
+            Quick Actions
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
