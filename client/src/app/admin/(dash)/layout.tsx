@@ -69,8 +69,8 @@ export default function AdminLayout({
                 </div>
               </div>
 
-              <nav className="overflow-x-auto pb-1">
-                <div className="flex min-w-max gap-2">
+              <nav>
+                <div className="flex flex-wrap gap-2">
                   {NAV.map((item) => {
                     const Icon = item.icon;
                     const active =
@@ -81,7 +81,7 @@ export default function AdminLayout({
                       <Link
                         key={item.href}
                         href={item.href}
-                        className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                        className={`inline-flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                           active
                             ? "bg-white text-slate-900 shadow-sm"
                             : "text-slate-300 hover:bg-slate-800 hover:text-white"
