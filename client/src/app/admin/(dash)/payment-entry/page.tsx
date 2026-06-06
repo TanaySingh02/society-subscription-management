@@ -1,6 +1,7 @@
 "use client";
 
 import axiosIns from "@/lib/axios";
+import axios from "axios";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCcw } from "lucide-react";
 
@@ -10,6 +11,10 @@ interface MonthlyRecordRow {
   status: string;
   flat_number: string;
   block: string;
+}
+
+interface ApiErrorResponse {
+  message?: string;
 }
 
 const MONTHS = [
@@ -35,6 +40,14 @@ function formatRupee(amount: string | number) {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(n);
+}
+
+function getApiErrorMessage(error: unknown, fallback: string) {
+  if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    return error.response?.data?.message || fallback;
+  }
+
+  return fallback;
 }
 
 export default function AdminPaymentsPage() {
@@ -73,8 +86,8 @@ export default function AdminPaymentsPage() {
         },
       );
       setRecords(res.data || []);
-    } catch (e: any) {
-      setError(e?.response?.data?.message || "Failed to load payment records");
+    } catch (e: unknown) {
+      setError(getApiErrorMessage(e, "Failed to load payment records"));
       setRecords([]);
     } finally {
       setLoading(false);
@@ -116,8 +129,8 @@ export default function AdminPaymentsPage() {
       setSelectedRecord(null);
       setTransactionId("");
       setPaymentMode("cash");
-    } catch (e: any) {
-      setError(e?.response?.data?.message || "Failed to record payment");
+    } catch (e: unknown) {
+      setError(getApiErrorMessage(e, "Failed to record payment"));
     } finally {
       setPaying(false);
     }

@@ -4,7 +4,7 @@ import axiosIns from "@/lib/axios";
 import { formatMoney, MONTHS } from "@/lib/residentUi";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, Smartphone } from "lucide-react";
+import { CheckCircle2, CreditCard, Smartphone } from "lucide-react";
 
 interface PendingRow {
   id: number;
@@ -33,6 +33,7 @@ export default function PayNowPage() {
   const [cardName, setCardName] = useState("");
   const [cardExpiry, setCardExpiry] = useState("");
   const [cardCvv, setCardCvv] = useState("");
+  const [paymentSuccessOpen, setPaymentSuccessOpen] = useState(false);
 
   const load = useCallback(async () => {
     setError("");
@@ -69,6 +70,7 @@ export default function PayNowPage() {
       setCardName("");
       setCardExpiry("");
       setCardCvv("");
+      setPaymentSuccessOpen(true);
     } catch (err: unknown) {
       const m =
         (err as { response?: { data?: { message?: string } } })?.response?.data
@@ -87,6 +89,7 @@ export default function PayNowPage() {
     setCardName("");
     setCardExpiry("");
     setCardCvv("");
+    setPaymentSuccessOpen(false);
     setMsg("");
   };
 
@@ -343,6 +346,38 @@ export default function PayNowPage() {
                   : "Pay securely"}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {paymentSuccessOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="payment-success-title"
+        >
+          <div className="w-full max-w-sm rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <CheckCircle2 className="h-8 w-8" />
+            </div>
+            <h2
+              id="payment-success-title"
+              className="mt-4 text-xl font-semibold text-gray-900"
+            >
+              Payment successful
+            </h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Your mock payment has been recorded and your pending dues are now
+              updated.
+            </p>
+            <button
+              type="button"
+              onClick={() => setPaymentSuccessOpen(false)}
+              className="mt-6 w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-700"
+            >
+              Done
+            </button>
           </div>
         </div>
       )}
