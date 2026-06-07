@@ -15,6 +15,15 @@ export const googleCallback = (req, res) => {
   res.redirect("http://localhost:3000/admin/dashboard");
 };
 
+export const logoutAdmin = (req, res) => {
+  res.clearCookie("admin-token", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+  });
+  res.json({ message: "Logged out" });
+};
+
 //OAuth authentication is redirect-based. After Google authenticates the user, it redirects to our backend callback. From there we generate a JWT and redirect the user back to the frontend with the token so the SPA can store it and authenticate future requests.
 
 // Controller returns

@@ -1,6 +1,6 @@
 import express from "express";
 import passport from "passport";
-import { googleCallback } from "../controllers/authController.js";
+import { googleCallback, logoutAdmin } from "../controllers/authController.js";
 import {
   register,
   login,
@@ -27,5 +27,6 @@ router.get(
 router.post("/register", register);
 router.post("/login", login);
 router.post("/logout", logoutResident);
+router.post("/admin/logout", logoutAdmin);
 
 export default router;

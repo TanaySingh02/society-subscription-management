@@ -10,6 +10,7 @@ import {
   Calendar,
   CreditCard,
   LayoutDashboard,
+  LogOut,
   ReceiptIndianRupee,
   UserRound,
 } from "lucide-react";
@@ -34,6 +35,7 @@ export default function AdminLayout({
   const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [isAuth, setIsAuth] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -54,6 +56,16 @@ export default function AdminLayout({
 
   if (!isAuth) return null;
 
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await axiosIns.post("/api/auth/admin/logout");
+    } finally {
+      setIsAuth(false);
+      router.replace("/admin/login");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
       <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-gray-100/95 backdrop-blur">
@@ -67,6 +79,15 @@ export default function AdminLayout({
                   </p>
                   <p className="font-semibold text-lg mt-1">Portal</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <LogOut className="h-4 w-4" />
+                  {loggingOut ? "Logging out..." : "Logout"}
+                </button>
               </div>
 
               <nav>
