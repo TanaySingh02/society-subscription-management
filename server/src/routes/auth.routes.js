@@ -1,6 +1,7 @@
 import express from "express";
 import passport from "passport";
 import { googleCallback, logoutAdmin } from "../controllers/authController.js";
+import { FRONTEND_URL } from "../config/env.js";
 import {
   register,
   login,
@@ -19,7 +20,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: "http://localhost:3000/admin/login",
+    failureRedirect: `${FRONTEND_URL}/admin/login`,
   }),
   googleCallback,
 );

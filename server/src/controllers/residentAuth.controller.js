@@ -4,6 +4,7 @@ import {
 } from "../services/residentAuth.service.js";
 
 import generateToken from "../utils/generateToken.js";
+import { authCookieOptions } from "../config/env.js";
 
 export const register = async (req, res) => {
   try {
@@ -31,10 +32,8 @@ export const login = async (req, res) => {
     const token = generateToken(user.id);
 
     res.cookie("user-token", token, {
-      httpOnly: true,
-      sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      secure: false,
+      ...authCookieOptions,
     });
 
     res.json({
@@ -52,9 +51,7 @@ export const login = async (req, res) => {
 
 export const logoutResident = (req, res) => {
   res.clearCookie("user-token", {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
+    ...authCookieOptions,
   });
   res.json({ message: "Logged out" });
 };

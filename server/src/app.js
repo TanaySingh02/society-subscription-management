@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import reportsRoutes from "./routes/reports.routes.js";
 import { configurePassport } from "./config/passport.js";
+import { FRONTEND_URL } from "./config/env.js";
 import flatRoutes from "./routes/flats.routes.js";
 import residentRoutes from "./routes/resident.routes.js";
 import subscriptionRoutes from "./routes/subscriptions.routes.js";
@@ -19,7 +20,7 @@ configurePassport();
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: FRONTEND_URL,
     credentials: true,
   }),
 );

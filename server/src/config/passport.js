@@ -1,6 +1,7 @@
 import passport from "passport";
 import pool from "../db/pool.js";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
+import { BACKEND_URL } from "./env.js";
 
 function configurePassport() {
   passport.use(
@@ -8,7 +9,7 @@ function configurePassport() {
       {
         clientID: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        callbackURL: "/api/auth/google/callback",
+        callbackURL: `${BACKEND_URL}/api/auth/google/callback`,
       },
       async (accessToken, refreshToken, profile, done) => {
         try {

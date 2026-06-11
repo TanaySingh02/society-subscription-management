@@ -1,4 +1,5 @@
 import generateToken from "../utils/generateToken.js";
+import { FRONTEND_URL, authCookieOptions } from "../config/env.js";
 
 export const googleCallback = (req, res) => {
   const user = req.user;
@@ -6,20 +7,16 @@ export const googleCallback = (req, res) => {
   const token = generateToken(user.id);
 
   res.cookie("admin-token", token, {
-    httpOnly: true,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    sameSite: "lax",
-    secure: false,
+    ...authCookieOptions,
   });
 
-  res.redirect("http://localhost:3000/admin/dashboard");
+  res.redirect(`${FRONTEND_URL}/admin/dashboard`);
 };
 
 export const logoutAdmin = (req, res) => {
   res.clearCookie("admin-token", {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
+    ...authCookieOptions,
   });
   res.json({ message: "Logged out" });
 };
