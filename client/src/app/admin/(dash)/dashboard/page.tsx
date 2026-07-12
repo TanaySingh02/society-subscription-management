@@ -276,7 +276,7 @@ export default function AdminDashboard() {
                     </ResponsiveContainer>
                   ) : (
                     <p className="text-sm text-gray-500 text-center">
-                      No monthly records yet to chart.
+                      No monthly records 
                     </p>
                   )}
                 </div>
