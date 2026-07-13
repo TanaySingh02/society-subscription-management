@@ -12,3 +12,22 @@ export const authCookieOptions = {
   secure: isProduction,
   path: "/",
 };
+
+export const validateServerEnv = () => {
+  if (!isProduction) return;
+
+  const required = [
+    "DATABASE_URL",
+    "JWT_SECRET",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "FRONTEND_URL",
+    "BACKEND_URL",
+  ];
+
+  const missing = required.filter((key) => !process.env[key]);
+
+  if (missing.length > 0) {
+    throw new Error(`Missing required environment variables: ${missing.join(", ")}`);
+  }
+};
