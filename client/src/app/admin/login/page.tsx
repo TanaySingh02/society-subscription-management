@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
+const backendUrl =
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+
 export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-100 p-6">
@@ -26,7 +29,7 @@ export default function AdminLoginPage() {
         <button
           className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-medium"
           onClick={() => {
-            window.location.href = "http://localhost:8000/api/auth/google";
+            window.location.href = `${backendUrl}/api/auth/google`;
           }}
         >
           Login with Google
